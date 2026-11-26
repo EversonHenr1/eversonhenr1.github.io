@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
@@ -16,16 +16,15 @@
 <body>
     <main id="page-content">
         <nav class="section-progress" aria-label="Navegação pelas seções">
-            <div class="section-progress__track" role="scrollbar" tabindex="0" aria-label="Rolagem da página" aria-controls="page-content" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="section-progress__fill"></span></div>
             <a href="#home" aria-label="Início" aria-current="location"><span>Início</span></a>
             <a href="#perfil" aria-label="Sobre"><span>Sobre</span></a>
-            <a href="#habilidades" aria-label="Habilidades"><span>Habilidades</span></a>
             <a href="#experiencia" aria-label="Experiências"><span>Experiências</span></a>
+            <a href="#habilidades" aria-label="Habilidades"><span>Habilidades</span></a>
             <a href="#projetos" aria-label="Projetos"><span>Projetos</span></a>
             <a href="#contato" aria-label="Contato"><span>Contato</span></a>
         </nav>
         <!-- Menu de Barras -->
-        <button id="theme-toggle" type="button" aria-label="Ativar tema escuro" title="Alternar tema"><img class="icon-light" src="assets/figma/sun.svg" alt=""><img class="icon-dark" src="assets/figma/theme-dark.svg" alt=""></button>
+        <button id="theme-toggle" type="button" aria-label="Ativar tema escuro" title="Alternar tema"><img class="icon-light" src="assets/figma/sun.svg" alt=""><img class="icon-dark" src="assets/figma/moon.svg" alt=""></button>
         <button id="barras" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">
             <img class="icon-light" src="assets/figma/menu.svg" alt=""><img class="icon-dark" src="assets/figma/menu-dark.svg" alt="">
         </button>
@@ -64,23 +63,85 @@
             </article>
         </section>
         <section id="perfil">
-            <h2 id="sobre">Everson Henrique<br>da Silva</h2>
+            <h2 id="sobre">Everson Henrique da Silva</h2>
+            <p class="perfil-localizacao"><i class="fa fa-map-marker" aria-hidden="true"></i> Guarulhos - SP</p>
             <article class="init-hidden">
-                <p>Olá, meu nome é Everson Henrique, trabalho com desenvolvimento web e desenvolvi diversos tipos de projetos, incluindo landing pages, sistemas complexos, relacionamento de bancos de dados, suporte técnico e utilização de serviços da AWS, como Lambda e EventBridge.</p>
-                <p>Estou em busca de oportunidades para adquirir novos conhecimentos e aplicar de forma prática tudo o que aprendi até agora.</p>
-                <ul>
-                    <li><strong>nome: </strong> Everson Henrique</li>
-                    <li><strong style="padding-right: 7px;">email:</strong>eversonhenriquepro781@gmail.com</li>
-                    <li><strong>cel: </strong>(11) 95410-8044</li>
-                    <li><strong>cidade: </strong>Guarulhos - SP</li>
-                </ul>
+                <p>Olá, sou Everson Henrique, desenvolvedor web com aproximadamente três anos de experiência. Ao longo da minha carreira, participei do desenvolvimento de landing pages e sistemas complexos, trabalhando com modelagem e relacionamento de bancos de dados, suporte técnico e serviços da AWS, como Lambda e EventBridge.</p>
+                <p>Tenho experiência com Domain-Driven Design (DDD) e atualmente utilizo agentes de inteligência artificial, como Claude e Codex, além de explorar o Spec Kit no desenvolvimento de software.</p>
+                <p>Busco oportunidades para ampliar meus conhecimentos e aplicar na prática o que aprendi. Sou focado, dedicado, organizado e tenho vontade constante de aprender.</p>
                 <a href="download/curriculo-everson-henrique.pdf" class="btn_green init-hidden" style="z-index: 0;"  type="application/x-rar-compressed" id="btn_curriculo" download>
                     currículo
                     <i class="fa fa-cloud-download fa-lg" aria-hidden="true"></i>
                 </a>
             </article>
+            <div id="container-foto">
+                <img src="assets/img/retrato-sobre.png" alt="Everson Henrique" loading="lazy">
+            </div>
             <div class="onda">
                 <img src="./imagens/svg/wave.svg" alt="fundo em formato de onda">
+            </div>
+        </section>
+        <section id="experiencia" aria-labelledby="experi" data-company="van">
+            <h2 id="experi" class="experience-section-title">Experiências</h2>
+            <div class="experience-band">
+            <article class="experience-layout">
+                <div class="experience-heading">
+                    <span class="experience-eyebrow">Minha trajetória</span>
+                    <p>Conheça um pouco da minha jornada profissional.</p>
+                </div>
+                <div class="experience-body">
+                <nav class="experience-timeline" aria-label="Linha do tempo profissional">
+                    <button type="button" class="is-active" data-experience="van" aria-pressed="true"><strong>Van Inteligente</strong><span>2023 a atual · Tecnologia</span></button>
+                    <button type="button" data-experience="nucleo" aria-pressed="false"><strong>Núcleo Ferroligas</strong><span>2023 · Logística</span></button>
+                    <button type="button" data-experience="pajucara" aria-pressed="false"><strong>Pajuçara</strong><span>2022 a 2023 · Administrativo</span></button>
+                    <button type="button" data-experience="x" aria-pressed="false"><strong>X Supermercados</strong><span>2021 · Auxiliar geral</span></button>
+                </nav>
+                <div class="experience-featured" data-panel="van">
+                    <div class="experience-featured__header">
+                        <div><h3>Van Inteligente</h3><span class="experience-eyebrow">Desenvolvedor Full Stack · Efetivo atualmente (iniciei como estagiário)</span></div>
+                        <span class="experience-date">2023 a atual</span>
+                    </div>
+                    <div class="experience-carousel" aria-label="Detalhes da experiência na Van Inteligente">
+                        <div class="experience-slide" aria-live="polite">
+                            <span class="experience-slide__label">01 / Planejamento</span>
+                            <h4>Ideias, requisitos e planejamento</h4>
+                            <p>Participo da criação de ideias e do levantamento de requisitos e regras de negócio. Utilizo pensamento crítico, diagramas, desenhos e documentação para planejar o que será desenvolvido e como será implementado. Como o sistema atende transportadores escolares, busco soluções simples, diretas e fáceis de usar.</p>
+                        </div>
+                        <div class="experience-slide" hidden>
+                            <span class="experience-slide__label">02 / Implementação</span>
+                            <h4>Desenvolvimento e arquitetura</h4>
+                            <p>Desenvolvo o sistema com C# e ASP.NET MVC, utilizando serviços da AWS e os princípios de Domain-Driven Design (DDD). Já trabalhei com funções Lambda, filas, gateways de pagamento e integrações com APIs externas. Também criei APIs e interfaces, sempre buscando uma boa experiência para o usuário.</p>
+                        </div>
+                        <div class="experience-slide" hidden>
+                            <span class="experience-slide__label">03 / Suporte</span>
+                            <h4>Suporte técnico</h4>
+                            <p>Ofereço suporte em situações que precisam de apoio técnico além do atendimento comercial. Isso inclui consultas SQL, preparação de planilhas para clientes e desenvolvimento de soluções que facilitem o acesso e o uso do sistema.</p>
+                        </div>
+                        <div class="experience-slide" hidden>
+                            <span class="experience-slide__label">04 / Inteligência artificial</span>
+                            <h4>IA no desenvolvimento</h4>
+                            <p>Tenho utilizado ferramentas de inteligência artificial, como Claude Code e Codex, para apoiar as implementações. Também busco me especializar no uso do Spec Kit para aproveitar melhor essas tecnologias no desenvolvimento de software.</p>
+                        </div>
+                        <div class="experience-carousel__footer">
+                            <a href="https://vaninteligente.com.br/" target="_blank" rel="noopener noreferrer">Conheça a empresa <i class="fa fa-external-link" aria-hidden="true"></i></a>
+                            <div class="experience-controls"><button type="button" data-slide="prev" aria-label="Slide anterior"><i class="fa fa-arrow-left" aria-hidden="true"></i></button><span class="experience-counter" aria-live="polite">1 / 4</span><button type="button" data-slide="next" aria-label="Próximo slide"><i class="fa fa-arrow-right" aria-hidden="true"></i></button></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="experience-featured" data-panel="nucleo" hidden>
+                    <div class="experience-featured__header"><div><h3>Núcleo Ferroligas</h3><span class="experience-eyebrow">Estágio em logística</span></div><span class="experience-date">2023</span></div>
+                    <div class="experience-carousel"><p>Atuei no agendamento de coletas, na organização e atualização de planilhas e em rotinas administrativas, além de prestar apoio pontual em atividades de tecnologia.</p><a href="https://nucleoligas.com.br/" target="_blank" rel="noopener noreferrer">Conheça a empresa <i class="fa fa-external-link" aria-hidden="true"></i></a></div>
+                </div>
+                <div class="experience-featured" data-panel="pajucara" hidden>
+                    <div class="experience-featured__header"><div><h3>Pajuçara</h3><span class="experience-eyebrow">Jovem aprendiz administrativo</span></div><span class="experience-date">2022 a 2023</span></div>
+                    <div class="experience-carousel"><p>Atuei no acompanhamento de entregas e coletas, registrando ocorrências no sistema e organizando documentos para apoiar as rotinas administrativas.</p><a href="https://www.viapajucara.com.br/" target="_blank" rel="noopener noreferrer">Conheça a empresa <i class="fa fa-external-link" aria-hidden="true"></i></a></div>
+                </div>
+                <div class="experience-featured" data-panel="x" hidden>
+                    <div class="experience-featured__header"><div><h3>X Supermercados</h3><span class="experience-eyebrow">Estágio de auxiliar geral</span></div><span class="experience-date">2021</span></div>
+                    <div class="experience-carousel"><p>Atuei na contagem e no controle de produtos, registrando os resultados do inventário e auxiliando no abastecimento e no atendimento aos clientes.</p><a href="https://xsupermercados.com.br/" target="_blank" rel="noopener noreferrer">Conheça a empresa <i class="fa fa-external-link" aria-hidden="true"></i></a></div>
+                </div>
+                </div>
+            </article>
             </div>
         </section>
         <section id="habilidades">
@@ -446,36 +507,12 @@
                 </div>
             </dialog>
         </section>
-        <section id="experiencia">
-            <article>
-                <aside id="containerEX" class="init-hidden">
-                    <h2 id="experi">Experiências</h2>
-                    <h3>Empresas</h3>
-                    <ul id="lista-ex">
-                        <li><button type="button" class="btnHoverEX" aria-pressed="true">Van Inteligente</button></li>
-                        <li><button type="button" aria-pressed="false">Núcleo</button></li>
-                        <li><button type="button" aria-pressed="false">Pajuçara</button></li>
-                        <li><button type="button" aria-pressed="false">XSupermecados</button></li>
-                    </ul>
-                </aside>
-                <aside id="containerDesc" class="init-hidden">
-                    <div>
-                    <h3 id="titulo">Jr / Estagiario Desenvolvimento Web C#</h3>
-                    <span id="data">
-                        2023 a atual
-                    </span>
-                    <p id="text">Atualmente, trabalho no desenvolvimento de um sistema voltado para o transporte escolar, atuando em todas as fases do projeto, incluindo front-end, back-end e cloud; utilizando ASP.NET 6 MVC com Entity Framework. Além disso, auxilio no suporte técnico .
-                    </p>
-                    <a href="https://vaninteligente.com.br/" style="display: inline; opacity: 1;" class="btn_green" id="site" target="_blank" rel="noopener noreferrer">site <i class="fa fa-external-link" aria-hidden="true"></i></a>
-                    <a href="" style="display: none;"  class="btn_green" id="linkedin" target="_blank" rel="noopener noreferrer"> linkedin<i class="fa fa-linkedin-square" aria-hidden="true"></i></a>
-                    </div>
-                </aside>
-            </article>
-        </section>
         <section id="projetos">
-            <h2 id="port">Projetos</h2>
+            <h2 id="port">Projetos acadêmicos</h2>
+            <p class="projects-intro">Projetos que desenvolvi durante minha trajetória na faculdade.</p>
             <article id="paiProj">
-                <div class="projeto  init-hidden" id="projTemp">
+                <div class="projeto" id="projTemp">
+                    <img class="projeto-imagem" src="" alt="" loading="lazy">
                     <a href="#" target="_blank" rel="noopener noreferrer">
                         <div>
                             <i class="ii fa" aria-hidden="true"></i>
@@ -488,39 +525,45 @@
                     <div class="tecnologias"></div>
                 </div>
             </article>
+            <p class="projects-hint">Deslize para conhecer os projetos <span aria-hidden="true">→</span></p>
 
         </section>
         <section id="contato">
             <h2 id="tittle-cont">Contato</h2>
             <div id="Container-contact">
-                <form action="https://api.staticforms.xyz/submit" method="post">
-                    <h3>Entre em contato</h3>
-                    <!-- Manda dados para uma api, que irá mandar email para mim -->
-                    <input type="hidden" name="accessKey" value="ac2b0b24-0fe2-4d86-9ad0-beb9ab12cdff"> <!-- Key para utilizar a Api -->
-                    <input type="hidden" name="redirectTo" value="https://eversonhenr1.github.io/newPortifolio/newPortifolio/success.html"> <!-- Redirecionamento após a mensagem -->
+                <form id="contact-form" action="https://api.staticforms.xyz/submit" method="post">
+                    <div class="contact-heading"><h3>Vamos conversar?</h3><p>Envie uma mensagem e entrarei em contato.</p></div>
+                    <input type="hidden" name="accessKey" value="ac2b0b24-0fe2-4d86-9ad0-beb9ab12cdff">
                     <div>
-                        <label for="name">Digite seu nome:</label>
-                        <input type="text"   id="name" name="name" maxlength="120" minlength="5" autocomplete="name" required>
+                        <label for="name">Nome</label>
+                        <input type="text" id="name" name="name" maxlength="120" minlength="5" autocomplete="name" placeholder="Seu nome" required>
 
                     </div>
                     <div>
-                        <label for="email">Digite seu email:</label>
-                        <input type="email" name="email" id="email" maxlength="130" minlength="5"  autocomplete="email" required  />
+                        <label for="email">E-mail</label>
+                        <input type="email" name="email" id="email" maxlength="130" minlength="5" autocomplete="email" placeholder="seu@email.com" required>
 
                     </div>
                     <div>
-                        <label for="message">Digite sua mensagem de contato:</label>
-                        <textarea name="message" id="message" maxlength="300" minlength="5" required></textarea>
+                        <label for="message">Mensagem</label>
+                        <textarea name="message" id="message" maxlength="300" minlength="5" placeholder="Como posso ajudar?" required></textarea>
 
                     </div>
                     <div>
-                        <input type="submit"  value="Enviar"/>
+                        <button type="submit" class="contact-submit">Enviar mensagem <i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+                        <p class="contact-status" role="alert" hidden></p>
                     </div>
                 </form>
                  <div class="onda" style="z-index: 1;">
                 <img src="./imagens/svg/wave.svg" alt="imagem de fundo com formato de onda">
             </div>
             </div>
+            <dialog id="contact-success" class="contact-dialog" aria-labelledby="contact-success-title" aria-describedby="contact-success-description">
+                <span class="contact-dialog__icon" aria-hidden="true"><i class="fa fa-check"></i></span>
+                <h3 id="contact-success-title">Obrigado pelo contato!</h3>
+                <p id="contact-success-description">Sua mensagem foi enviada. Retornarei assim que possível.</p>
+                <form method="dialog"><button type="submit" class="contact-submit">Fechar</button></form>
+            </dialog>
 
         </section>
         <footer>

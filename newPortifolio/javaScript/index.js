@@ -1,3 +1,33 @@
+const contactForm = document.querySelector('#contact-form');
+const contactStatus = contactForm.querySelector('.contact-status');
+const contactSubmit = contactForm.querySelector('.contact-submit');
+const contactSuccess = document.querySelector('#contact-success');
+
+contactForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    contactStatus.hidden = true;
+    contactSubmit.disabled = true;
+    contactSubmit.textContent = 'Enviando...';
+
+    try {
+        const response = await fetch(contactForm.action, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: new FormData(contactForm)
+        });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) throw new Error('Falha no envio');
+        contactForm.reset();
+        contactSuccess.showModal();
+    } catch {
+        contactStatus.textContent = 'Não foi possível enviar sua mensagem. Tente novamente.';
+        contactStatus.hidden = false;
+    } finally {
+        contactSubmit.disabled = false;
+        contactSubmit.innerHTML = 'Enviar mensagem <i class="fa fa-arrow-right" aria-hidden="true"></i>';
+    }
+});
+
 const skillDialog = document.querySelector('#skill-dialog');
 const skillTitle = skillDialog.querySelector('#skill-title');
 const skillDescription = skillDialog.querySelector('#skill-description');
@@ -68,74 +98,78 @@ skillDialog.addEventListener('close', () => {
 
 const bars = document.querySelector('#barras');
 const menu = document.querySelector('#menu');
+let menuCloseTimer;
 function fecharMenu() {
-    menu.hidden = true;
+    clearTimeout(menuCloseTimer);
     bars.setAttribute('aria-expanded', 'false');
     bars.setAttribute('aria-label', 'Abrir menu');
+    menu.classList.add('menu--closing');
+    menuCloseTimer = setTimeout(() => {
+        menu.hidden = true;
+        menu.classList.remove('menu--closing');
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200);
 }
 bars.addEventListener('click', () => {
-    const abrir = menu.hidden;
-    menu.hidden = !abrir;
-    bars.setAttribute('aria-expanded', String(abrir));
-    bars.setAttribute('aria-label', abrir ? 'Fechar menu' : 'Abrir menu');
+    if (bars.getAttribute('aria-expanded') === 'true') {
+        fecharMenu();
+        return;
+    }
+    clearTimeout(menuCloseTimer);
+    menu.classList.remove('menu--closing');
+    menu.hidden = false;
+    bars.setAttribute('aria-expanded', 'true');
+    bars.setAttribute('aria-label', 'Fechar menu');
 });
 menu.addEventListener('click', event => { if (event.target.closest('a')) fecharMenu(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) { fecharMenu(); bars.focus(); } });
 
- //Experiencias Alterar
-
-    //guardar elementos do container
-    const btnEx = document.querySelectorAll("#lista-ex button")
-    const titulo = document.getElementById("titulo")
-    const data = document.getElementById("data")
-    const text = document.getElementById("text")
-    const site = document.getElementById("site")
-    const linkedin = document.getElementById("linkedin")
-        //Modelo Com Atributos
-        class ex {
-            constructor(titulo,data,txt,site,linkedin,siteop,linkop,display){
-                this.titulo = titulo;
-                this.data = data;
-                this.txt = txt;
-                this.site = site;
-                this.linkedin = linkedin;
-                this.siteop =siteop
-                this.linkop = linkop
-                this.display = display
-            }
-            alterar(){
-                titulo.textContent = this.titulo;
-                data.textContent = this.data;
-                text.textContent = this.txt;
-                site.href=this.site;
-                linkedin.href = this.linkedin || "#";
-                site.style.opacity=this.siteop
-                linkedin.style.opacity=this.linkop
-                site.style.display=this.display
-                linkedin.style.display=this.linkedin ? this.display : "none"
-            }
-        }
-        //Inserir objetos com todas as informações
-        const ex0 = new ex("Jr / Estagiario Desenvolvimento Web C#","2023 a atual","Atualmente, trabalho no desenvolvimento de um sistema voltado para o transporte escolar, atuando em todas as fases do projeto, incluindo front-end, back-end e cloud; utilizando ASP.NET 6 MVC com Entity Framework. Além disso, auxilio no suporte técnico .","https://vaninteligente.com.br/","",1,0,"inline")
-        const ex2 = new ex("Jovem aprendiz administrativo","2022 a 2023", "Dentro da empresa minhas principais atividades são: Realizar questionamento com motorista após realizarem suas viajens, Realizar a baixa de finalização de entregas, Realizar leituras de coletas e baixa-las no sistema, Fazer questionamentos e lançar ocorrencias no sistema, Arquivamento de entregas.","https://www.viapajucara.com.br/","https://www.linkedin.com/company/viapajucaratransportes/",1,1,"inline")
-        const ex3 = new ex("Estagio Auxiliar Geral (contagem)","2021 a 2021","Dentro da empresa tinha como principais atividades: Realizar a contagem dos produtos no armazem e no espaço de vendas, Fazer lançamento dos resultados adquiros no sistema  Comunicão com o setor de inventario; Além  de ajudar no abastecimento, e atendimento ao cliente.","https://xsupermercados.com.br/","https://www.linkedin.com/company/x-supermercados/",1,1,"inline")
-        const ex1 = new ex("Estagio Logistica","2023","Atualmente trabalho no setor de Logistica da Nucleo Ferroligas, tendo com função agendar coletas, preencher e editar planilhas , e atividades Administrativas além de ajudar em algumas coisas na parte de Tecnologia","https://nucleoligas.com.br/","https://www.linkedin.com/company/nucleoligas",1,1,"inline")
-
-
-        //Criar a arr com todos os objetos
-        const experi = []
-        experi.push(ex0); experi.push(ex1); experi.push(ex2);
-        experi.push(ex3);
-
-            btnEx.forEach((e,i,a)=>{
-                e.addEventListener("click",()=>{
-                    a.forEach((e) => { e.classList.remove("btnHoverEX"); e.setAttribute("aria-pressed", "false"); });
-                    experi[i].alterar();
-                    e.classList.add("btnHoverEX");
-                    e.setAttribute("aria-pressed", "true")
-                })
-            })
-
+// Navegação dos slides da experiência principal.
+const experienceLogos = {
+    van: 'vaninteligente.com.br',
+    nucleo: 'nucleoligas.com.br',
+    pajucara: 'viapajucara.com.br',
+    x: 'xsupermercados.com.br'
+};
+document.querySelectorAll('[data-experience]').forEach(button => {
+    const logo = document.createElement('img');
+    logo.className = 'experience-logo experience-logo--timeline';
+    logo.src = `https://www.google.com/s2/favicons?domain=${experienceLogos[button.dataset.experience]}&sz=128`;
+    logo.alt = '';
+    logo.loading = 'lazy';
+    button.prepend(logo);
+});
+document.querySelectorAll('[data-panel]').forEach(panel => {
+    const logo = document.createElement('img');
+    logo.className = 'experience-logo experience-logo--heading';
+    logo.src = `https://www.google.com/s2/favicons?domain=${experienceLogos[panel.dataset.panel]}&sz=128`;
+    logo.alt = '';
+    logo.loading = 'lazy';
+    panel.querySelector('.experience-featured__header').prepend(logo);
+});
+document.querySelectorAll('[data-experience]').forEach(button => {
+    button.addEventListener('click', () => {
+        document.getElementById('experiencia').dataset.company = button.dataset.experience;
+        document.querySelectorAll('[data-experience]').forEach(item => {
+            const selected = item === button;
+            item.classList.toggle('is-active', selected);
+            item.setAttribute('aria-pressed', String(selected));
+        });
+        document.querySelectorAll('[data-panel]').forEach(panel => {
+            panel.hidden = panel.dataset.panel !== button.dataset.experience;
+        });
+    });
+});
+const experienceSlides = Array.from(document.querySelectorAll('.experience-slide'));
+const experienceCounter = document.querySelector('.experience-counter');
+let experienceSlideIndex = 0;
+document.querySelectorAll('[data-slide]').forEach(button => {
+    button.addEventListener('click', () => {
+        const direction = button.dataset.slide === 'next' ? 1 : -1;
+        experienceSlideIndex = (experienceSlideIndex + direction + experienceSlides.length) % experienceSlides.length;
+        experienceSlides.forEach((slide, index) => { slide.hidden = index !== experienceSlideIndex; });
+        experienceCounter.textContent = `${experienceSlideIndex + 1} / ${experienceSlides.length}`;
+    });
+});
 //Inserir projetos
     //guardar o pai
     const paiProje = document.querySelector("#paiProj")
@@ -162,7 +196,9 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape' && !m
             //remover o id
             temProje.removeAttribute("id")
             //Alterar os elementos com objetos
-            temProje.style.backgroundImage = "url('"+this.background+"')";
+            const projectImage = temProje.querySelector('.projeto-imagem');
+            projectImage.src = this.background;
+            projectImage.alt = 'Imagem do projeto ' + this.titulo;
             temProjeP.textContent = this.texto;
             temProjeH1.textContent = this.titulo;
             if(this.urls==""){
@@ -179,6 +215,8 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape' && !m
                 var imge = document.createElement("img")
                 imge.src= e
                 imge.alt = ""
+                imge.alt = e.split('/').pop().replace(/\.png$/, '').replace('html-5', 'HTML5').replace('css-3', 'CSS3').replace('js', 'JavaScript').replace('servidor-sql', 'SQL').replace('sqlite', 'SQLite').replace('node', 'Node.js').replace('react', 'React').replace('java', 'Java').replace('xml', 'XML');
+                imge.title = imge.alt;
                 temTecnDiv.appendChild(imge)
             })
 
@@ -246,8 +284,6 @@ reducedMotion.addEventListener('change', startTyping);
 
 // Atualiza a secao ativa e o progresso durante a rolagem.
 const sectionLinks = Array.from(document.querySelectorAll('.section-progress a'));
-const progressFill = document.querySelector('.section-progress__fill');
-const progressTrack = document.querySelector('.section-progress__track');
 const sections = sectionLinks.map(link => document.querySelector(link.getAttribute('href')));
 let progressPending = false;
 function updateSectionProgress() {
@@ -258,11 +294,6 @@ function updateSectionProgress() {
         if (index === active) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
     });
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const progress = maxScroll ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    progressFill.style.transform = 'scaleY(' + progress + ')';
-    progressTrack.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
-    progressTrack.setAttribute('aria-valuetext', Math.round(progress * 100) + '%');
     progressPending = false;
 }
 function requestProgressUpdate() {
@@ -272,26 +303,3 @@ window.addEventListener('scroll', requestProgressUpdate, { passive: true });
 window.addEventListener('resize', requestProgressUpdate);
 updateSectionProgress();
 
-// Arrastar ou clicar na trilha percorre toda a pagina.
-function scrollFromTrack(clientY) {
-    const rect = progressTrack.getBoundingClientRect();
-    const fraction = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo({ top: fraction * maxScroll, behavior: 'instant' });
-}
-progressTrack.addEventListener('pointerdown', event => {
-    event.preventDefault();
-    progressTrack.setPointerCapture(event.pointerId);
-    scrollFromTrack(event.clientY);
-});
-progressTrack.addEventListener('pointermove', event => {
-    if (progressTrack.hasPointerCapture(event.pointerId)) scrollFromTrack(event.clientY);
-});
-progressTrack.addEventListener('keydown', event => {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const targets = { ArrowDown: window.scrollY + 100, ArrowUp: window.scrollY - 100, PageDown: window.scrollY + window.innerHeight, PageUp: window.scrollY - window.innerHeight, Home: 0, End: maxScroll };
-    if (Object.prototype.hasOwnProperty.call(targets, event.key)) {
-        event.preventDefault();
-        window.scrollTo({ top: targets[event.key], behavior: 'instant' });
-    }
-});
