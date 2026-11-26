@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="3247.77" height="1577.38" viewBox="0 0 3247.77 1577.38" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  #Vector { animation: drift-center 15s ease-in-out infinite alternate; }
+  #Vector_2 { animation: drift-right 19s ease-in-out infinite alternate; }
+  #Vector_3 { animation: drift-left 17s ease-in-out infinite alternate; }
+  @keyframes drift-center { from { transform: translate(-70px, -95px); } to { transform: translate(105px, 95px); } }
+  @keyframes drift-right { from { transform: translate(35px, -80px); } to { transform: translate(-115px, 110px); } }
+  @keyframes drift-left { from { transform: translate(-50px, -85px); } to { transform: translate(110px, 100px); } }
+}
+</style>
+<g id="Group" filter="url(#filter0_f_0_30)">
+<path id="Vector" d="M1860.52 1475.38C2107.06 1475.38 2306.92 1286.27 2306.92 1052.98C2306.92 819.696 2107.06 630.581 1860.52 630.581C1613.98 630.581 1414.12 819.696 1414.12 1052.98C1414.12 1286.27 1613.98 1475.38 1860.52 1475.38Z" fill="#D9D9D9"/>
+<path id="Vector_2" d="M2699.37 946.8C2945.91 946.8 3145.77 757.685 3145.77 524.4C3145.77 291.115 2945.91 102 2699.37 102C2452.83 102 2252.97 291.115 2252.97 524.4C2252.97 757.685 2452.83 946.8 2699.37 946.8Z" fill="#54818A"/>
+<path id="Vector_3" d="M548.4 1026.1C794.94 1026.1 994.8 836.982 994.8 603.697C994.8 370.412 794.94 181.297 548.4 181.297C301.86 181.297 102 370.412 102 603.697C102 836.982 301.86 1026.1 548.4 1026.1Z" fill="#D98E73"/>
+</g>
+<defs>
+<filter id="filter0_f_0_30" x="0" y="0" width="3247.77" height="1577.38" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="51" result="effect1_foregroundBlur_0_30"/>
+</filter>
+</defs>
+</svg>
