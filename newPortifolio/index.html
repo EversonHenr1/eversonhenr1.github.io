@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="description" content="Portfólio de Everson Henrique, desenvolvedor web. Conheça suas experiências, habilidades e projetos.">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Everson Henrique</title>
     <link rel="icon" href="assets/favicon/logo-favicon.svg" type="image/svg+xml">
     <!-- CSS Principal -->
@@ -31,11 +31,12 @@
         <!-- Menu Suspenso fixo -->
         <nav id="menu" aria-label="Navegação principal" hidden>
             <div>
-                <a href="#sobre" target="_self">sobre mim</a>
-                <a href="#ling" target="_self">habilidades</a>
-                <a href="#experi" target="_self">experiências</a>
-                <a href="#port" target="_self">projetos</a>
-                <a href="#tittle-cont" target="_self">contato</a>
+                <a class="menu-home" href="#home">início</a>
+                <a href="#perfil">sobre mim</a>
+                <a href="#habilidades">habilidades</a>
+                <a href="#experiencia">experiências</a>
+                <a href="#projetos">projetos</a>
+                <a href="#contato">contato</a>
             </div>
             <span style="display: none;">
                 <a href="https://github.com/EversonHenr1/" target="_blank" rel="noopener noreferrer">
@@ -46,23 +47,29 @@
                 </a>
             </span>
         </nav>
-        <section id="home">
+        <div class="floating-actions">
+            <a href="#contato" class="floating-action" id="floating-navigation" aria-label="Ir para contato" title="Ir para contato"><span class="floating-action__icon" aria-hidden="true"></span></a>
+        </div>
+        <section id="home" tabindex="-1">
             <div class="hero-background" aria-hidden="true">
                 <span class="hero-orb hero-orb--coral"></span>
                 <span class="hero-orb hero-orb--gray"></span>
                 <span class="hero-orb hero-orb--blue"></span>
             </div>
             <header><a href="#home" aria-label="Início"><img src="assets/img/logo.svg" alt="" class="logo" width="70"></a></header>
-            <div class="social" aria-label="Redes sociais">
-                <a href="https://github.com/EversonHenr1/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
-                <a href="https://www.linkedin.com/in/everson-henrique-da-silva/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
-            </div>
             <article><p class="hero-intro"><span>Olá, me chamo</span> <strong>Everson Henrique da Silva</strong></p>
                 <h1 aria-label="Desenvolvedor Full Stack"><span id="hero-title" aria-hidden="true">Desenvolvedor Full Stack</span><span class="cursor" aria-hidden="true" hidden> |</span></h1>
                 <a class="hero-github" href="https://github.com/EversonHenr1/" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i><span>Conheça meu GitHub</span></a>
             </article>
+            <div class="social" aria-label="Redes sociais">
+                <a href="https://github.com/EversonHenr1/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/everson-henrique-da-silva/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+            </div>
         </section>
-        <section id="perfil">
+        <section id="perfil" tabindex="-1">
+            <div id="container-foto">
+                <img src="assets/img/retrato-sobre.png" alt="Everson Henrique" loading="lazy">
+            </div>
             <h2 id="sobre">Everson Henrique da Silva</h2>
             <p class="perfil-localizacao"><i class="fa fa-map-marker" aria-hidden="true"></i> Guarulhos - SP</p>
             <article class="init-hidden">
@@ -70,18 +77,15 @@
                 <p>Tenho experiência com Domain-Driven Design (DDD) e atualmente utilizo agentes de inteligência artificial, como Claude e Codex, além de explorar o Spec Kit no desenvolvimento de software.</p>
                 <p>Busco oportunidades para ampliar meus conhecimentos e aplicar na prática o que aprendi. Sou focado, dedicado, organizado e tenho vontade constante de aprender.</p>
                 <a href="download/curriculo-everson-henrique.pdf" class="btn_green init-hidden" style="z-index: 0;"  type="application/x-rar-compressed" id="btn_curriculo" download>
-                    currículo
-                    <i class="fa fa-cloud-download fa-lg" aria-hidden="true"></i>
+                    <span class="curriculo-bg" aria-hidden="true"></span>
+                    <span class="curriculo-label">curr&#237;culo <i class="fa fa-cloud-download fa-lg" aria-hidden="true"></i></span>
                 </a>
             </article>
-            <div id="container-foto">
-                <img src="assets/img/retrato-sobre.png" alt="Everson Henrique" loading="lazy">
-            </div>
             <div class="onda">
                 <img src="./imagens/svg/wave.svg" alt="fundo em formato de onda">
             </div>
         </section>
-        <section id="experiencia" aria-labelledby="experi" data-company="van">
+        <section id="experiencia" aria-labelledby="experi" data-company="van" tabindex="-1">
             <h2 id="experi" class="experience-section-title">Experiências</h2>
             <div class="experience-band">
             <article class="experience-layout">
@@ -124,7 +128,7 @@
                         </div>
                         <div class="experience-carousel__footer">
                             <a href="https://vaninteligente.com.br/" target="_blank" rel="noopener noreferrer">Conheça a empresa <i class="fa fa-external-link" aria-hidden="true"></i></a>
-                            <div class="experience-controls"><button type="button" data-slide="prev" aria-label="Slide anterior"><i class="fa fa-arrow-left" aria-hidden="true"></i></button><span class="experience-counter" aria-live="polite">1 / 4</span><button type="button" data-slide="next" aria-label="Próximo slide"><i class="fa fa-arrow-right" aria-hidden="true"></i></button></div>
+                            <div class="experience-controls"><button type="button" data-slide="prev" aria-label="Slide anterior"></button><span class="experience-counter" aria-live="polite">1 / 4</span><button type="button" data-slide="next" aria-label="Próximo slide"></button></div>
                         </div>
                     </div>
                 </div>
@@ -144,413 +148,137 @@
             </article>
             </div>
         </section>
-        <section id="habilidades">
+        <section id="habilidades" tabindex="-1">
             <div class="skills-header">
-                <h2 id="ling">Conhecimentos técnicos e tecnologias</h2>
-                <p class="skills-intro">Tecnologias, ferramentas e metodologias com as quais possuo experiência prática ao longo da minha trajetória profissional.</p>
+                <h2 id="ling">Conhecimentos t&#233;cnicos e tecnologias</h2>
+                <p class="skills-intro">Tecnologias, ferramentas e metodologias com as quais possuo experi&#234;ncia pr&#225;tica ao longo da minha trajet&#243;ria profissional.</p>
             </div>
-            <section class="skills-featured" aria-labelledby="skills-featured-title" hidden>
-                <h3 id="skills-featured-title">Em destaque</h3>
-                <ul class="skills-grid"></ul>
-            </section>
-            <details class="skills-catalog">
-                <summary>
-                    <img class="skills-catalog__icon skills-catalog__open" src="assets/figma/skills-grid.svg" alt="">
-                    <span class="skills-catalog__open">Ver todas as habilidades</span>
-                    <i class="fa fa-ellipsis-h skills-catalog__close" aria-hidden="true"></i>
-                    <span class="skills-catalog__close">Ver menos</span>
-                </summary>
-                <div class="skills-groups">
-                    <section class="skills-group">
-                        <h3><i class="fa fa-magic" aria-hidden="true"></i>Inteligência Artificial e Agentes de Desenvolvimento</h3>
-                        <ul class="skills-grid">
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #c15f3c">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/claude.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">Claude Code</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #14806c">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/openai.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">OpenAI Codex (ChatGPT)</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #8250df">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/copilot.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">GitHub Copilot</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                        </ul>
-                    </section>
-                    <section class="skills-group">
-                        <h3><i class="fa fa-sitemap" aria-hidden="true"></i>Arquitetura de Software e Metodologias</h3>
-                        <ul class="skills-grid">
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #54818a">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/architecture.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">Clean Architecture (Arquitetura Limpa)</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #7952b3">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/solid.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">SOLID</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #3e826c">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/ddd.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">Domain-Driven Design (DDD)</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #64748b">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/github.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">Spec-Driven Development (SDD) — GitHub Spec Kit</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                        </ul>
-                    </section>
-                    <section class="skills-group">
-                        <h3><i class="fa fa-cubes" aria-hidden="true"></i>Frameworks e Bibliotecas</h3>
-                        <ul class="skills-grid">
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #512bd4" data-featured="1">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/dotnetcore.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">.NET</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #512bd4">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/dotnetcore.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">ASP.NET MVC</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #512bd4">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/ef.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">Entity Framework Core</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #1384b9">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/flutter.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">Flutter</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #7952b3">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/bootstrap.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">Bootstrap</span>
-                                    <span class="skill-card__level"><span>Nível</span><span class="skill-card__value" data-level="60">60%</span></span>
-                                    <span class="skill-card__track" aria-hidden="true"><span class="skill-card__fill" style="--level: 60%"></span></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #0769ad">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/jquery.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">jQuery</span>
-                                    <span class="skill-card__level"><span>Nível</span><span class="skill-card__value" data-level="80">80%</span></span>
-                                    <span class="skill-card__track" aria-hidden="true"><span class="skill-card__fill" style="--level: 80%"></span></span>
-                                </button>
-                            </li>
-                        </ul>
-                    </section>
-                    <section class="skills-group">
-                        <h3><i class="fa fa-cloud" aria-hidden="true"></i>Computação em Nuvem e Infraestrutura</h3>
-                        <ul class="skills-grid">
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #c87415">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/aws.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">Amazon Web Services (AWS)</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #c87415">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/aws.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">AWS SAM (Serverless Application Model)</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #d36117" data-featured="3">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/lambda.png" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">AWS Lambda</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #56872b">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/s3.png" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">Amazon S3</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #b32668">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/sqs.png" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">Amazon SQS</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #b32668">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/sns.png" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">Amazon SNS</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #b32668">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/cloudwatch.png" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">Amazon CloudWatch</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                        </ul>
-                    </section>
-                    <section class="skills-group">
-                        <h3><i class="fa fa-code" aria-hidden="true"></i>Linguagens de Programação</h3>
-                        <ul class="skills-grid">
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #9b4f96" data-featured="2">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/csharp.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">C#</span>
-                                    <span class="skill-card__level"><span>Nível</span><span class="skill-card__value" data-level="60">60%</span></span>
-                                    <span class="skill-card__track" aria-hidden="true"><span class="skill-card__fill" style="--level: 60%"></span></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #ae8600">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/javascript.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">JavaScript</span>
-                                    <span class="skill-card__level"><span>Nível</span><span class="skill-card__value" data-level="45">45%</span></span>
-                                    <span class="skill-card__track" aria-hidden="true"><span class="skill-card__fill" style="--level: 45%"></span></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #127bbb">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/dart.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">Dart</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                        </ul>
-                    </section>
-                    <section class="skills-group">
-                        <h3><i class="fa fa-database" aria-hidden="true"></i>Banco de Dados</h3>
-                        <ul class="skills-grid">
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #4479a1">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/sql.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">SQL</span>
-                                    <span class="skill-card__level"><span>Nível</span><span class="skill-card__value" data-level="40">40%</span></span>
-                                    <span class="skill-card__track" aria-hidden="true"><span class="skill-card__fill" style="--level: 40%"></span></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #336791">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/postgresql.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">PostgreSQL</span>
-                                    <span class="skill-card__level">Nível a definir</span>
-                                    <span class="skill-card__track skill-card__track--pending" aria-hidden="true"></span>
-                                </button>
-                            </li>
-                        </ul>
-                    </section>
-                    <section class="skills-group">
-                        <h3><i class="fa fa-globe" aria-hidden="true"></i>Desenvolvimento Web</h3>
-                        <ul class="skills-grid">
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #e34f26">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/html5.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">HTML5</span>
-                                    <span class="skill-card__level"><span>Nível</span><span class="skill-card__value" data-level="70">70%</span></span>
-                                    <span class="skill-card__track" aria-hidden="true"><span class="skill-card__fill" style="--level: 70%"></span></span>
-                                </button>
-                            </li>
-                            <li>
-                                <button class="skill-card" type="button" aria-haspopup="dialog" aria-controls="skill-dialog" style="--tech-color: #1572b6">
-                                    <span class="skill-card__top">
-                                        <span class="skill-icon" aria-hidden="true"><img src="assets/skills/css3.svg" alt="" width="30" height="30"></span>
-                                        <span class="skill-card__open" aria-hidden="true"><i class="fa fa-eye"></i></span>
-                                    </span>
-                                    <span class="skill-name">CSS3</span>
-                                    <span class="skill-card__level"><span>Nível</span><span class="skill-card__value" data-level="68">68%</span></span>
-                                    <span class="skill-card__track" aria-hidden="true"><span class="skill-card__fill" style="--level: 68%"></span></span>
-                                </button>
-                            </li>
-                        </ul>
-                    </section>
-                </div>
-            </details>
-            <dialog id="skill-dialog" class="skill-dialog" aria-labelledby="skill-title" aria-describedby="skill-description">
-                <div class="skill-dialog__content">
-                    <form method="dialog" class="skill-dialog__close">
-                        <button type="submit" aria-label="Fechar detalhes" autofocus>×</button>
-                    </form>
-                    <div class="skill-dialog__icon" aria-hidden="true"></div>
-                    <p class="skill-dialog__category"></p>
-                    <h3 id="skill-title"></h3>
-                    <p id="skill-description">Descrição em breve.</p>
-                </div>
-            </dialog>
+            <div class="skills-directory">
+                <section class="skills-directory__group">
+                    <h3>Inteligência Artificial e Agentes de Desenvolvimento</h3>
+                    <ul>
+                        <li><img src="assets/skills/claude.svg" alt="" loading="lazy"><span>Claude Code</span></li>
+                        <li><img src="assets/skills/openai.svg" alt="" loading="lazy"><span>OpenAI Codex (ChatGPT)</span></li>
+                        <li><img src="assets/skills/copilot.svg" alt="" loading="lazy"><span>GitHub Copilot</span></li>
+                    </ul>
+                </section>
+                <section class="skills-directory__group">
+                    <h3>Arquitetura de Software e Metodologias</h3>
+                    <ul>
+                        <li><img src="assets/skills/architecture.svg" alt="" loading="lazy"><span>Clean Architecture (Arquitetura Limpa)</span></li>
+                        <li><img src="assets/skills/solid.svg" alt="" loading="lazy"><span>SOLID</span></li>
+                        <li><img src="assets/skills/ddd.svg" alt="" loading="lazy"><span>Domain-Driven Design (DDD)</span></li>
+                        <li><img src="assets/skills/github.svg" alt="" loading="lazy"><span>SDD (GitHub Spec Kit)</span></li>
+                    </ul>
+                </section>
+                <section class="skills-directory__group">
+                    <h3>Frameworks e Bibliotecas</h3>
+                    <ul>
+                        <li><img src="assets/skills/dotnetcore.svg" alt="" loading="lazy"><span>.NET</span></li>
+                        <li><img src="assets/skills/dotnetcore.svg" alt="" loading="lazy"><span>ASP.NET MVC</span></li>
+                        <li><img src="assets/skills/ef.svg" alt="" loading="lazy"><span>Entity Framework Core</span></li>
+                        <li><img src="assets/skills/flutter.svg" alt="" loading="lazy"><span>Flutter</span></li>
+                        <li><img src="assets/skills/bootstrap.svg" alt="" loading="lazy"><span>Bootstrap</span></li>
+                        <li><img src="assets/skills/jquery.svg" alt="" loading="lazy"><span>jQuery</span></li>
+                    </ul>
+                </section>
+                <section class="skills-directory__group">
+                    <h3>Computação em Nuvem e Infraestrutura</h3>
+                    <ul>
+                        <li><img src="assets/skills/aws.svg" alt="" loading="lazy"><span>Amazon Web Services (AWS)</span></li>
+                        <li><img src="assets/skills/aws.svg" alt="" loading="lazy"><span>AWS SAM (Serverless Application Model)</span></li>
+                        <li><img src="assets/skills/lambda.png" alt="" loading="lazy"><span>AWS Lambda</span></li>
+                        <li><img src="assets/skills/s3.png" alt="" loading="lazy"><span>Amazon S3</span></li>
+                        <li><img src="assets/skills/sqs.png" alt="" loading="lazy"><span>Amazon SQS</span></li>
+                        <li><img src="assets/skills/sns.png" alt="" loading="lazy"><span>Amazon SNS</span></li>
+                        <li><img src="assets/skills/cloudwatch.png" alt="" loading="lazy"><span>Amazon CloudWatch</span></li>
+                    </ul>
+                </section>
+                <section class="skills-directory__group">
+                    <h3>Linguagens de Programação</h3>
+                    <ul>
+                        <li><img src="assets/skills/csharp.svg" alt="" loading="lazy"><span>C#</span></li>
+                        <li><img src="assets/skills/javascript.svg" alt="" loading="lazy"><span>JavaScript</span></li>
+                        <li><img src="assets/skills/dart.svg" alt="" loading="lazy"><span>Dart</span></li>
+                    </ul>
+                </section>
+                <section class="skills-directory__group">
+                    <h3>Banco de Dados</h3>
+                    <ul>
+                        <li><img src="assets/skills/sql.svg" alt="" loading="lazy"><span>SQL</span></li>
+                        <li><img src="assets/skills/postgresql.svg" alt="" loading="lazy"><span>PostgreSQL</span></li>
+                    </ul>
+                </section>
+                <section class="skills-directory__group">
+                    <h3>Desenvolvimento Web</h3>
+                    <ul>
+                        <li><img src="assets/skills/html5.svg" alt="" loading="lazy"><span>HTML5</span></li>
+                        <li><img src="assets/skills/css3.svg" alt="" loading="lazy"><span>CSS3</span></li>
+                    </ul>
+                </section>
+            </div>
         </section>
-        <section id="projetos">
+        <section id="projetos" tabindex="-1">
             <h2 id="port">Projetos acadêmicos</h2>
             <p class="projects-intro">Projetos que desenvolvi durante minha trajetória na faculdade.</p>
-            <article id="paiProj">
-                <div class="projeto" id="projTemp">
-                    <img class="projeto-imagem" src="" alt="" loading="lazy">
-                    <a href="#" target="_blank" rel="noopener noreferrer">
-                        <div>
-                            <i class="ii fa" aria-hidden="true"></i>
-                            <h4></h4>
-                            <p></p>
-
-                        </div>
-
-                    </a>
-                    <div class="tecnologias"></div>
+            <div class="projects-carousel">
+                <div class="projects-navigation">
+                    <button type="button" class="projects-arrow" id="projects-prev" aria-label="Projetos anteriores" aria-controls="paiProj" disabled></button>
+                    <span class="projects-pagination" role="status" aria-atomic="true"></span>
+                    <button type="button" class="projects-arrow" id="projects-next" aria-label="Próximos projetos" aria-controls="paiProj" disabled></button>
                 </div>
-            </article>
-            <p class="projects-hint">Deslize para conhecer os projetos <span aria-hidden="true">→</span></p>
-
+                <article id="paiProj" aria-label="Projetos acadêmicos">
+                    <template id="projTemp">
+                        <div class="projeto">
+                            <img class="projeto-imagem" alt="" loading="lazy">
+                            <a href="#" target="_blank" rel="noopener noreferrer">
+                                <div>
+                                    <i class="ii fa" aria-hidden="true"></i>
+                                    <h4></h4>
+                                    <p></p>
+                                </div>
+                            </a>
+                            <div class="tecnologias"></div>
+                        </div>
+                    </template>
+                </article>
+            </div>
         </section>
-        <section id="contato">
+        <section id="contato" tabindex="-1">
+            <span class="projects-wave projects-wave--back" aria-hidden="true"></span>
+            <span class="projects-wave projects-wave--middle" aria-hidden="true"></span>
             <h2 id="tittle-cont">Contato</h2>
             <div id="Container-contact">
                 <form id="contact-form" action="https://api.staticforms.xyz/submit" method="post">
                     <div class="contact-heading"><h3>Vamos conversar?</h3><p>Envie uma mensagem e entrarei em contato.</p></div>
                     <input type="hidden" name="accessKey" value="ac2b0b24-0fe2-4d86-9ad0-beb9ab12cdff">
-                    <div>
-                        <label for="name">Nome</label>
-                        <input type="text" id="name" name="name" maxlength="120" minlength="5" autocomplete="name" placeholder="Seu nome" required>
-
+                    <div class="contact-field">
+                        <input type="text" id="name" name="name" maxlength="120" minlength="5" autocomplete="name" placeholder="nome" required aria-describedby="name-feedback">
+                        <i class="fa fa-user contact-field__icon" aria-hidden="true"></i>
+                        <label for="name">Nome <span aria-hidden="true">*</span></label>
+                        <span class="contact-field__underline" aria-hidden="true"></span>
+                        <span class="contact-field__state" aria-hidden="true"></span>
+                        <small class="contact-field__feedback" id="name-feedback" aria-live="polite"></small>
+                    </div>
+                    <div class="contact-field">
+                        <input type="email" name="email" id="email" maxlength="130" minlength="5" autocomplete="email" placeholder="e-mail" required aria-describedby="email-feedback">
+                        <i class="fa fa-envelope contact-field__icon" aria-hidden="true"></i>
+                        <label for="email">E-mail <span aria-hidden="true">*</span></label>
+                        <span class="contact-field__underline" aria-hidden="true"></span>
+                        <span class="contact-field__state" aria-hidden="true"></span>
+                        <small class="contact-field__feedback" id="email-feedback" aria-live="polite"></small>
+                    </div>
+                    <div class="contact-field">
+                        <textarea name="message" id="message" maxlength="5000" minlength="5" placeholder="Como posso ajudar?" required aria-describedby="message-feedback message-counter"></textarea>
+                        <i class="fa fa-comment contact-field__icon" aria-hidden="true"></i>
+                        <label for="message">Mensagem <span aria-hidden="true">*</span></label>
+                        <span class="contact-field__underline" aria-hidden="true"></span>
+                        <span class="contact-field__state" aria-hidden="true"></span>
+                        <small class="contact-field__feedback" id="message-feedback" aria-live="polite"></small>
+                        <small class="contact-field__counter" id="message-counter">0 / 5.000 caracteres</small>
                     </div>
                     <div>
-                        <label for="email">E-mail</label>
-                        <input type="email" name="email" id="email" maxlength="130" minlength="5" autocomplete="email" placeholder="seu@email.com" required>
-
-                    </div>
-                    <div>
-                        <label for="message">Mensagem</label>
-                        <textarea name="message" id="message" maxlength="300" minlength="5" placeholder="Como posso ajudar?" required></textarea>
-
-                    </div>
-                    <div>
-                        <button type="submit" class="contact-submit">Enviar mensagem <i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+                        <button type="submit" class="contact-submit" disabled><span class="contact-submit__bg" aria-hidden="true"></span><span class="contact-submit__label">Enviar mensagem <i class="fa fa-arrow-right" aria-hidden="true"></i></span></button>
                         <p class="contact-status" role="alert" hidden></p>
                     </div>
                 </form>
@@ -566,16 +294,17 @@
             </dialog>
 
         </section>
-        <footer>
-            <h3 class="init-hidden">Everson Henrique da Silva</h3>
-            <div class="init-hidden">
-                <h4>Imagem</h4>
-                <a href="https://br.freepik.com/vetores-gratis/fundo-desfocado-em-tom-pastel-de-pessego-suave_16359104.htm#query=texturas%20degrade&position=18&from_view=search&track=ais" target="_blank" rel="noopener noreferrer">Imagem de rawpixel.com no Freepik </a>
+        <footer class="site-footer">
+            <div class="site-footer__content">
+                <div class="site-footer__identity">
+                    <strong>Everson Henrique da Silva</strong>
+                    <p>&copy; <span id="footer-year">2026</span> Everson Henrique. Todos os direitos reservados.</p>
+                </div>
+                <nav class="site-footer__social" aria-label="Redes sociais">
+                    <a href="https://github.com/EversonHenr1/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/in/everson-henrique-da-silva/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+                </nav>
             </div>
-            <h4 class="init-hidden">Social</h4>
-            <a href="https://github.com/EversonHenr1/" target="_blank" rel="noopener noreferrer"><i class="fa fa-github" aria-hidden="true"></i><span class="sr-only">GitHub</span></a>
-            <a href="https://www.linkedin.com/in/everson-henrique-da-silva/" target="_blank" rel="noopener noreferrer"><i class="fa fa-linkedin" aria-hidden="true"></i><span class="sr-only">LinkedIn</span></a>
-            <p class="init-hidden">© Copyright 2023 - Everson Henrique - Todos os direitos Reservados.</p>
         </footer>
 
     </main>
